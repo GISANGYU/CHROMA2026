@@ -226,7 +226,7 @@ $(function () {
       $(this).parent("div").parent("li").toggleClass("on");
     });
 
-  Chroma.initSectionWheel();
+  Chroma.initSmoothScroll();
 
   // 스크롤 도달 연출
   // 2023: 스크롤 이벤트마다 setTimeout을 새로 걸었고, 정의되지 않은 colorP()를 불러 스크롤할 때마다 ReferenceError가 났다
@@ -264,21 +264,8 @@ $(function () {
     }, 1200);
   });
 
-  var pos = Chroma.sectionMarks(["#visual", "#con1", "#con2", "#con3"], 200);
-  $(window).on("scroll", function () {
-    var scroll = $(this).scrollTop();
-    if (scroll < pos[0]) {
-      Chroma.headerColor(true);
-      showTitle();
-    } else if (scroll < pos[1]) {
-      Chroma.headerColor(false);
-      showMaker();
-    } else if (scroll < pos[2]) {
-      Chroma.headerColor(true);
-      showSites();
-    } else if (scroll < pos[3]) {
-      Chroma.headerColor(false);
-      showLast();
-    }
-  });
+  Chroma.onEnter("#con1", function () { showTitle(); showMaker(); });
+  Chroma.onEnter("#con2", showSites);
+  Chroma.onEnter("#con3", showLast);
+  Chroma.watchHeader({ "#visual": true, "#con1": false, "#con2": true, "#con3": false, "#footer": false });
 });

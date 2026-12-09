@@ -6,13 +6,15 @@
     <link href="css/header.css" rel="stylesheet" />
     <link href="css/footer.css" rel="stylesheet" />
     <link href="css/brand.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
     <script src="js/jquery-3.7.0.min.js"></script>
     <script src="js/jquery-ui.min.js"></script>
+    <script src="js/lenis.min.js"></script>
     <script src="js/common.js"></script>
     <script src="js/brand.js"></script>
     <title>CHROMA_BRAND</title>
   </head>
-  <body>
+  <body data-page="brand">
     <header id="header" class="header">
       <div class="inner">
         <h1>
@@ -83,7 +85,7 @@
       <div id="visual" class="move">
         <div class="inner">
           <div class="visual-video" data-type="video">
-            <video muted loop autoplay cover>
+            <video muted loop autoplay playsinline preload="auto" poster="img/poster_brand_visual.jpg" cover>
               <source src="video/brand_visual.mp4" type="video/mp4" />
             </video>
           </div>
@@ -315,6 +317,7 @@
               모든 소스는 수익이 발생하지 않는
               <br />비영리적인 목적으로 사용했습니다
             </p>
+              <p class="ver">2023 제작 · 2026 유지보수 <a href="https://gisangyu.github.io/CHROMA/">2023 원본 보기</a></p>
           </div>
         </div>
         <ul class="right">

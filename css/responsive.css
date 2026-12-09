@@ -1,0 +1,152 @@
+/* CHROMA 2026 · 반응형
+ * 2023년 레이아웃은 1920×1080 한 화면 기준의 고정 px 값이 많다.
+ * 760px 이하(모바일)와 1100px 이하(태블릿)에서 섹션을 세로로 쌓고,
+ * JS가 px 단위로 움직이는 묶음(팔레트 1020px, 포스트 650px)은 zoom으로 통째로 줄여 계산을 그대로 살린다.
+ */
+
+/* ───────────── 1100px 이하: 섹션을 세로로 쌓는다 ───────────── */
+@media (max-width: 1100px) {
+  /* 공통 · 헤더 */
+  #header { height: 60px; }
+  #header .inner { padding: 0 16px; }
+  #header h1 { width: 34px; }
+  #header ul { gap: 14px; }
+  #header ul li a { font-size: 13px; }
+  #header .menubar .barinner { width: 30px; height: 20px; }
+
+  /* 공통 · 전체 메뉴: 4칸 가로 → 세로 4단 (상자 확대 기능은 넓은 화면에서만) */
+  .mbbox { flex-direction: column; }
+  .mbbox > .box { width: 100% !important; height: 25%; }
+  .mbbox > .box1 { height: 30%; }
+  .mbbox > .box3 { height: 20%; }
+  .mbbox .title { margin: 70px 24px 0; }
+  .mbbox .title p:nth-of-type(1) { font-size: 28px; margin-bottom: 16px; }
+  .mbbox .title p:nth-of-type(2) { font-size: 14px; line-height: 24px; }
+  .mbbox > .box3 p { font-size: 44px; }
+
+  /* 공통 · 섹션: 내용이 한 화면보다 길면 늘어나게 */
+  .move,
+  body[data-page] #con1, body[data-page] #con2, body[data-page] #con3, body[data-page] #con4 { height: auto; min-height: 100svh; }
+  #visual { height: 100svh; min-height: 0; }
+
+  /* 공통 · 푸터 */
+  #footer { height: auto; min-height: 0; padding: 48px 0 40px; }
+  #footer .left img { width: 80px; height: 80px; margin-bottom: 16px; }
+  #footer .left p { line-height: 1.6; font-size: 12px; }
+  #footer .inner { flex-direction: column; gap: 32px; padding: 0 24px; height: auto; }
+  #footer .left, #footer .right { width: 100%; }
+  #footer .left > div { margin: 0 auto; }
+  #footer .right { flex-wrap: wrap; padding: 0; gap: 24px 0; }
+  #footer .right li { width: 50%; }
+  #footer .right li:last-child { width: 100%; display: flex; gap: 0 10%; }
+  #footer .right li:last-child > div { width: 45%; }
+  #footer .right h4 { font-size: 15px; }
+  #footer .right p { font-size: 12.5px; line-height: 24px; }
+
+  /* ── INDEX ── */
+  body[data-page="index"] #visual .wrap { scale: 1; top: 0; left: 0; width: 100%; height: 100svh; transform: none !important; gap: 10px; }
+  body[data-page="index"] #visual .logo_effect { width: 64px; height: 64px; flex: none; }
+  body[data-page="index"] #visual .visual_text { transform: none; width: auto; }
+  body[data-page="index"] #visual .visual_text h2 { font-size: 48px; letter-spacing: -3px; width: auto; white-space: nowrap; }
+
+  body[data-page="index"] #con1 { flex-direction: column; padding: 84px 0 40px; }
+  body[data-page="index"] #con1 .left, body[data-page="index"] #con1 .right { width: 100%; height: auto; }
+  body[data-page="index"] #con1 .left { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 0 20px; box-sizing: border-box; }
+  body[data-page="index"] #con1 .left .inner { padding-left: 0; margin-top: 0; transform: none; height: 270px; }
+  body[data-page="index"] #con1 .left .col_pop { margin: 0; }
+  body[data-page="index"] #con1 .right h2 { padding: 10px 20px 0; font-size: 26px; letter-spacing: -1px; margin-bottom: 10px; }
+  body[data-page="index"] #con1 .right > p { font-size: 13px; margin: 0 20px; }
+  body[data-page="index"] #con1 .overflow_palette { zoom: var(--pal); margin: 30px auto 0; }
+
+  body[data-page="index"] #con2 .wrap { min-width: 0; width: 100%; height: auto; position: relative; top: auto; left: auto; transform: none; padding: 120px 0 70px; }
+  body[data-page="index"] #con2 .c2_title { font-size: 28px; top: 70px; left: 50%; white-space: nowrap; }
+  body[data-page="index"] #con2 .content { zoom: var(--board); }
+  body[data-page="index"] #con2 .pop, body[data-page="index"] #con2 .pop_btn { display: none; }
+
+  body[data-page="index"] #con4 { padding: 80px 0 48px; display: flex; flex-direction: column-reverse; gap: 28px; }
+  body[data-page="index"] #con4 #backgroundImage { position: absolute; inset: 0; height: 100%; }
+  body[data-page="index"] #con4 .text { position: relative; bottom: auto; left: auto; scale: 1; width: auto; padding: 0 20px; }
+  body[data-page="index"] #con4 .aniText { width: 100%; }
+  body[data-page="index"] #con4 .aniText div { font-size: 30px; }
+  body[data-page="index"] #con4 .subtext p { font-size: 16px; }
+  body[data-page="index"] #con4 .post { position: relative; right: auto; bottom: auto; zoom: var(--post); margin: 0 auto; }
+
+  /* ── TREND ── */
+  body[data-page="trend"] #visual .text { right: auto; left: 50%; top: 52%; width: 86%; }
+  body[data-page="trend"] #visual .inner h2 { font-size: 44px; padding-top: 0; }
+  body[data-page="trend"] #visual .text p { font-size: 14px !important; line-height: 26px; }
+  body[data-page="trend"] #visual .logo { width: 240px; }
+
+  body[data-page="trend"] #con1 { flex-direction: column; padding-top: 80px; }
+  body[data-page="trend"] #con1 .left, body[data-page="trend"] #con1 .right { width: 100%; }
+  body[data-page="trend"] #con1 .right .inner { position: relative; width: 100%; height: auto; top: auto; left: auto; transform: none; min-width: 0; }
+  body[data-page="trend"] #con1 .scroll_box { height: auto; overflow: visible; }
+  body[data-page="trend"] #con1 .scroll_box ul { min-width: 0; width: 100%; gap: 10px; padding: 0 12px 30px; box-sizing: border-box; border-radius: 0; }
+  body[data-page="trend"] #con1 .scroll_box ul li { width: calc(50% - 5px); height: 150px; }
+  body[data-page="trend"] #con1 .white_con { width: 62%; }
+
+  body[data-page="trend"] #con2 .con2_inner { position: relative; top: auto; left: auto; transform: none; min-width: 0; width: 100%; height: auto; flex-direction: column; padding: 80px 20px 40px; box-sizing: border-box; gap: 24px; }
+  body[data-page="trend"] #con2 .color_board { zoom: var(--ani); margin: 0 auto; }
+  body[data-page="trend"] #con2 .text_wrap { width: 100%; height: auto; }
+
+  body[data-page="trend"] #con3 #inner { position: relative; width: 100%; height: auto; top: auto; left: auto; transform: none; padding: 60px 0; }
+  body[data-page="trend"] #con3 #inner .title h2 { font-size: 34px; padding-top: 0; }
+  body[data-page="trend"] #con3 #inner .title .subText { font-size: 18px; }
+  body[data-page="trend"] #con3 .color_wrap { width: 100%; flex-direction: column; align-items: center; gap: 28px; padding: 30px 0 0; box-sizing: border-box; }
+
+  /* ── RECOMMEND ── */
+  body[data-page="recommend"] #visual .txt { width: 88vw; left: 50%; transform: translateX(-50%); }
+  body[data-page="recommend"] #visual .txt h2.mtxt { font-size: 46px; }
+  body[data-page="recommend"] #visual .txt p { font-size: 14px; line-height: 24px; }
+  body[data-page="recommend"] #visual .logo { width: 240px; }
+
+  body[data-page="recommend"] #con1 .inner, body[data-page="recommend"] #con2 .inner, body[data-page="recommend"] #con3 .inner { width: 100%; height: auto; flex-direction: column; padding: 84px 20px 50px; box-sizing: border-box; gap: 30px; position: relative; }
+  body[data-page="recommend"] #con1 .left, body[data-page="recommend"] #con1 .right,
+  body[data-page="recommend"] #con2 .left, body[data-page="recommend"] #con2 .right { width: 100%; height: auto; padding: 0; border: 0; box-sizing: border-box; }
+  body[data-page="recommend"] #con1 .right .sample_box { width: 100%; height: 62vw; margin: 0; }
+  body[data-page="recommend"] #con1 .left h3 { font-size: 30px; }
+  body[data-page="recommend"] #con1 .button_overflow, body[data-page="recommend"] #con1 .button_wrap { width: 100%; }
+  body[data-page="recommend"] #con2 .right ul { height: 120vw; }
+  body[data-page="recommend"] #con2 .left h3 { font-size: 34px; letter-spacing: 2px; }
+  body[data-page="recommend"] #con3 h3 { font-size: 26px; }
+  body[data-page="recommend"] #con3 ul { height: auto; flex-wrap: wrap; gap: 12px; }
+  body[data-page="recommend"] #con3 ul li { width: calc(50% - 6px); height: 340px; }
+  body[data-page="recommend"] #con3 .txt h4, body[data-page="recommend"] #con3 .txt h2 { font-size: 20px; }
+
+  /* ── BRAND ── */
+  body[data-page="brand"] #visual .text { width: 86%; }
+  body[data-page="brand"] #visual .inner h2 { font-size: 46px; }
+  body[data-page="brand"] #visual .text p { font-size: 14px !important; line-height: 26px; }
+  body[data-page="brand"] #visual .logo { width: 240px; left: 50%; }
+  body[data-page="brand"] #con1, body[data-page="brand"] #con2, body[data-page="brand"] #con3, body[data-page="brand"] #con4 { height: auto; min-height: 100svh; }
+  body[data-page="brand"] #wrap > div.move > .inner { flex-direction: column; height: auto; padding: 66px 0 40px; }
+  body[data-page="brand"] #wrap > div.move > .inner > .left { width: 100%; height: 112vw; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right { width: 100%; height: auto; flex-direction: column; padding: 16px 20px 0; box-sizing: border-box; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right .txt { position: static; width: 100%; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right h2 { font-size: 28px; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right p { font-size: 14px; line-height: 24px; margin-top: 20px; padding: 0; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right ul { position: static; padding: 24px 0 0; gap: 10px; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right ul li { width: 44px; height: 44px; border-radius: 10px; }
+}
+
+/* 화면 크기별 값 */
+:root { --pal: 0.9; --board: 0.8; --post: 0.75; --ani: 0.9; }
+@media (max-width: 1100px) and (min-width: 761px) {
+  body[data-page="index"] #visual .logo_effect { width: 150px; height: 150px; }
+  body[data-page="index"] #visual .visual_text h2 { font-size: 120px; letter-spacing: -8px; }
+  body[data-page="index"] #con1 .left { grid-template-columns: auto auto; justify-content: space-between; padding: 0 60px; }
+  body[data-page="trend"] #con1 .scroll_box ul li { width: calc(33.333% - 7px); height: 190px; }
+  body[data-page="recommend"] #con3 ul li { width: calc(25% - 9px); height: 460px; }
+  body[data-page="brand"] #wrap > div.move > .inner > .left { height: 72vw; }
+  body[data-page="brand"] #wrap > div.move > .inner > .right { padding: 24px 60px 0; }
+  .mbbox .title p:nth-of-type(1) { font-size: 36px; }
+}
+@media (max-width: 760px) {
+  :root { --pal: 0.37; --board: 0.34; --post: 0.32; --ani: 0.42; }
+  #header ul { gap: 10px; }
+  #header ul li a { font-size: 12px; }
+}
+
+/* 버전 표기 */
+#footer .left p.ver { margin-top: 14px; font-size: 11px; color: #8a8a8a; }
+#footer .left p.ver a { color: #bdbdbd; text-decoration: underline; }

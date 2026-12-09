@@ -122,13 +122,9 @@ $(document).ready(function () {
     Chroma.revealLetters(".visual_text h2", 200, "0.4s");
   }, 4400);
 
-  // ── 섹션 휠 이동 + 헤더 색 (index는 섹션 순서로 밝은/어두운 배경이 번갈아 나온다) ──
-  Chroma.initSectionWheel(function (index) {
-    var light = index % 2 === 1;
-    setTimeout(function () {
-      Chroma.headerColor(light);
-    }, 500);
-  });
+  // ── 스크롤 + 헤더 색 (섹션 배경이 밝음/어두움으로 번갈아 나온다) ──
+  Chroma.initSmoothScroll();
+  Chroma.watchHeader({ "#visual": true, "#con1": false, "#con2": true, "#con4": false, "#footer": true });
 
   // ── MORE 버튼 채움 색 ──
   // 2023: 36색 배열인데 30에서 0으로 돌려 31~35번 색이 나오지 않았다 → 배열 길이로 순환

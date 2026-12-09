@@ -28,11 +28,11 @@ jQuery(document).ready(function($){
 		setTimeout(function(){
 			modalWindow.addClass('visible');
 		}, delay);
-	// 2023: overflowY:"none"은 없는 값이라 무시됐고, 결과적으로 body는 hidden으로 남아
-	// 스크롤바 없이 섹션 휠 이동만 되는 상태였다. 그 동작을 의도로 보고 값을 명시한다.
+	// 2023: overflowY:"none"은 없는 값이라 무시돼 body가 hidden으로 남았고, 섹션 휠 이동만 되는 상태였다.
+	// 2026: 기본 스크롤로 바꾸면서 스크롤을 다시 연다.
 	$(".cd-modal").css({position:"absolute"})
 	$(".cd-main-content").css({display:"none"})
-	$("body").css({height:"auto",overflowY:"hidden"})
+	$("body").css({height:"auto",overflowY:"auto"})
 	});
 
 	//close modal window

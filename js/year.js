@@ -164,8 +164,8 @@ $(document).ready(function () {
     showCopySuccessMessage();
   });
 
-  // ── 섹션 휠 이동 ──
-  Chroma.initSectionWheel();
+  // ── 스크롤 ──
+  Chroma.initSmoothScroll();
 
   // ── 스크롤 도달 연출 ──
   // 2023: 스크롤 이벤트가 올 때마다 setTimeout과 카드 40장 fadeIn 예약을 새로 걸었다 → 섹션마다 한 번만
@@ -201,12 +201,8 @@ $(document).ready(function () {
     }, 2400);
   });
 
-  var pos = Chroma.sectionMarks(["#visual", "#con1", "#con2", "#con3"], 200);
-  $(window).on("scroll", function () {
-    var scroll = $(this).scrollTop();
-    Chroma.headerColor(scroll < pos[0]);
-    if (scroll >= pos[0] && scroll < pos[1]) showCards();
-    else if (scroll >= pos[1] && scroll < pos[2]) showBoard();
-    else if (scroll >= pos[2] && scroll < pos[3]) show2025();
-  });
+  Chroma.onEnter("#con1", showCards);
+  Chroma.onEnter("#con2", showBoard);
+  Chroma.onEnter("#con3", show2025);
+  Chroma.watchHeader({ "#visual": true, "#con1": false, "#con2": false, "#con3": false, "#footer": false });
 });

@@ -1,5 +1,5 @@
 /* CHROMA 공통 스크립트 (2026 유지보수)
- * 네 페이지 JS에 똑같이 복사돼 있던 전체 메뉴, 섹션 휠 이동, 헤더 색, 제목 글자 등장을 한 곳으로 모았다.
+ * 4개 페이지 JS에 똑같이 복사돼 있던 전체 메뉴, 스크롤, 헤더 색, 제목 글자 등장을 한 곳으로 모았다.
  */
 var Chroma = (function ($) {
   // 헤더 색: 같은 색을 다시 칠하지 않도록 현재 상태를 기억한다
@@ -65,20 +65,54 @@ var Chroma = (function ($) {
     });
   }
 
-  // 섹션 단위 휠 이동
-  // 2023 동작 그대로: 휠이 들어온 섹션의 다음(이전) 섹션으로 0.8초 이동, 새 휠이 오면 이어서 다시 계산
-  // 바꾼 것: 전역 window.event 대신 jQuery 이벤트, 다음 섹션이 없을 때 try/catch 대신 length 확인
-  function initSectionWheel(onMove) {
-    $(".move").each(function (index) {
-      $(this).on("wheel", function (e) {
-        e.preventDefault();
-        var dy = e.originalEvent.deltaY;
-        if (dy === 0) return;
-        var $target = dy > 0 ? $(this).next() : $(this).prev();
-        if (onMove) onMove(index, dy > 0 ? 1 : -1);
-        if (!$target.length) return;
-        $("html, body").stop().animate({ scrollTop: $target.offset().top }, 800);
-      });
+  // 부드러운 스크롤 (CHROMA 2026)
+  // 2023은 휠 한 번에 한 섹션씩 넘기는 구조였다. 휠 · 트랙패드마다 넘어가는 느낌이 다르고,
+  // 기본 스크롤을 막아 스크롤바 · 키보드 이동이 안 돼서 기본 스크롤 + Lenis 보간으로 바꿨다.
+  var lenis = null;
+  function initSmoothScroll() {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || typeof Lenis === "undefined") return;
+    lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    function raf(t) {
+      lenis.raf(t);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+    // 메뉴가 열려 있는 동안은 뒤 페이지가 움직이지 않게
+    $("#header .menubar").on("click", function () { lenis.stop(); });
+    $(".mbbox .menubar").on("click", function () { lenis.start(); });
+  }
+
+  // 섹션이 화면에 들어오면 한 번 실행 (2023: 페이지를 열 때 잰 위치값과 scroll 이벤트로 판단)
+  function onEnter(selector, fn, ratio) {
+    var el = document.querySelector(selector);
+    if (!el) return;
+    var run = once(fn);
+    var io = new IntersectionObserver(
+      function (entries) {
+        if (entries[0].isIntersecting) {
+          run();
+          io.disconnect();
+        }
+      },
+      { threshold: ratio || 0.3 }
+    );
+    io.observe(el);
+  }
+
+  // 헤더 아래에 있는 섹션의 배경에 맞춰 헤더 색을 바꾼다. map: { "#visual": true(밝은 글자), ... }
+  function watchHeader(map) {
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) headerColor(map["#" + en.target.id]);
+        });
+      },
+      { rootMargin: "0px 0px -96% 0px" }
+    );
+    Object.keys(map).forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) io.observe(el);
     });
   }
 
@@ -97,20 +131,6 @@ var Chroma = (function ($) {
     return timer;
   }
 
-  // 섹션 기준 위치. 이미지가 다 불러와진 뒤와 창 크기가 바뀔 때 다시 잰다
-  function sectionMarks(ids, baseLine) {
-    var marks = [];
-    function measure() {
-      marks.length = 0;
-      for (var k = 0; k < ids.length; k++) {
-        marks.push($(ids[k]).offset().top + baseLine);
-      }
-    }
-    measure();
-    $(window).on("load resize", measure);
-    return marks;
-  }
-
   // 같은 연출을 한 번만 실행
   function once(fn) {
     var done = false;
@@ -124,9 +144,10 @@ var Chroma = (function ($) {
   return {
     headerColor: headerColor,
     initMenu: initMenu,
-    initSectionWheel: initSectionWheel,
+    initSmoothScroll: initSmoothScroll,
+    onEnter: onEnter,
+    watchHeader: watchHeader,
     revealLetters: revealLetters,
-    sectionMarks: sectionMarks,
     once: once,
   };
 })(jQuery);

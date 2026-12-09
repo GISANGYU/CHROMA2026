@@ -32,18 +32,9 @@ $(function () {
       }, 500);
     });
   }
-  var shows = [showBrand("#con1"), showBrand("#con2"), showBrand("#con3"), showBrand("#con4")];
-
-  var pos = Chroma.sectionMarks(["#visual", "#con1", "#con2", "#con3", "#con4"], 200);
-  $(window).on("scroll", function () {
-    var scroll = $(this).scrollTop();
-    for (var k = 0; k < shows.length; k++) {
-      if (scroll >= pos[k] && scroll < pos[k + 1]) {
-        shows[k]();
-        break;
-      }
-    }
+  ["#con1", "#con2", "#con3", "#con4"].forEach(function (id) {
+    Chroma.onEnter(id, showBrand(id));
   });
 
-  Chroma.initSectionWheel();
+  Chroma.initSmoothScroll();
 });
