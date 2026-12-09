@@ -317,6 +317,13 @@
   body[data-page="trend"] #con1 .left { display: contents; }
 }
 
+@media (max-width: 760px) {
+  /* INDEX 보드 버튼: 왼쪽 이전(<) · 오른쪽 다음(>), 터치 뒤 남는 hover 색 제거 */
+  body[data-page="index"] #con2 .btn a.up div { transform: rotate(90deg); }
+  body[data-page="index"] #con2 .btn a.down div { transform: rotate(-90deg); }
+  body[data-page="index"] #con2 .btn a, body[data-page="index"] #con2 .btn a:hover { color: #fff; transform: none; }
+}
+
 /* PC에서는 모바일 전용 요소를 숨긴다 */
 .white_con p.hex, .colorbox li .hex, .m-go { display: none; }
 @media (max-width: 760px) {
