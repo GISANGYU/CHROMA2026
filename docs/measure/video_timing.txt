@@ -1,0 +1,9 @@
+# video_timing.py 실행 결과 (2026-12-09, 최종 배포본, 페이지당 1회)
+# 값은 navigationStart 기준 ms. 표에는 playing - dcl 을 적었다.
+# 이 PC는 외부 서버 첫 연결에 약 21초가 걸려 dcl 자체가 21~22초로 나온다. 두 버전에 똑같이 생기는 지연이라 dcl 이후만 비교했다.
+10Mbps CHROMA index {'loadedmetadata': 27342, 'loadeddata': 29824, 'playing': 45587, 'dcl': 21728}
+10Mbps CHROMA2026 index {'loadedmetadata': 22186, 'loadeddata': 22429, 'playing': 22429, 'dcl': 21728}
+4G 4Mbps CHROMA index {'loadedmetadata': 30556, 'loadeddata': 39982, 'playing': 92090, 'dcl': 21814}
+4G 4Mbps CHROMA2026 index {'loadedmetadata': 22654, 'loadeddata': 23405, 'playing': 26648, 'dcl': 22001}
+# playing - dcl : 10Mbps 2023 23,859ms / 2026 701ms, 4Mbps 2023 70,276ms / 2026 4,647ms
+# loadedmetadata - dcl (2023) : 10Mbps 5,614ms / 4Mbps 8,742ms → moov는 뒤에서 따로 받아 왔고, 늦은 건 재생할 만큼 버퍼가 차는 시간이었다

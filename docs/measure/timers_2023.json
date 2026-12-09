@@ -1,0 +1,187 @@
+{
+  "index": {
+    "after_load": {
+      "timeouts": 13,
+      "intervals": 2,
+      "live": 2
+    },
+    "after_scroll_round_trip": {
+      "timeouts": 56,
+      "intervals": 2,
+      "live": 2
+    },
+    "live_intervals_3s_later": 2,
+    "page_errors": 0,
+    "error_samples": [],
+    "footer_before": [
+      "Macro Room (YouTube)",
+      "LEON (YouTube)",
+      "Shinhanart.com",
+      "Pantone.com"
+    ],
+    "footer_links_before": 16,
+    "con1_h2": "2023 COLOR TRENDS PALETTE",
+    "footer_after": [
+      "2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE",
+      "2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE",
+      "2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE",
+      "2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE 2023 COLOR TRENDS PALETTE"
+    ],
+    "footer_links_after": 0,
+    "board_after_up": "Royal Blue",
+    "pop_opens_after_up": false,
+    "random_color_len": "undefined"
+  },
+  "thisyear": {
+    "after_load": {
+      "timeouts": 15,
+      "intervals": 2,
+      "live": 2
+    },
+    "after_scroll_round_trip": {
+      "timeouts": 14155,
+      "intervals": 2,
+      "live": 2
+    },
+    "live_intervals_3s_later": 2,
+    "page_errors": 0,
+    "error_samples": [],
+    "card_brands": {
+      "Sherwin-williams": 9,
+      "PANTONE": 15,
+      "Benjamin Moore": 12
+    },
+    "hidden_after_S_off": [
+      [
+        11,
+        "Benjamin Moore",
+        "none"
+      ],
+      [
+        12,
+        "PANTONE",
+        "none"
+      ],
+      [
+        13,
+        "PANTONE",
+        "none"
+      ],
+      [
+        14,
+        "PANTONE",
+        "none"
+      ],
+      [
+        15,
+        "PANTONE",
+        "none"
+      ],
+      [
+        16,
+        "PANTONE",
+        "none"
+      ],
+      [
+        17,
+        "PANTONE",
+        "none"
+      ],
+      [
+        18,
+        "PANTONE",
+        "none"
+      ],
+      [
+        19,
+        "PANTONE",
+        "none"
+      ],
+      [
+        20,
+        "PANTONE",
+        "none"
+      ],
+      [
+        21,
+        "PANTONE",
+        "none"
+      ],
+      [
+        22,
+        "PANTONE",
+        "none"
+      ],
+      [
+        23,
+        "PANTONE",
+        "none"
+      ],
+      [
+        24,
+        "PANTONE",
+        "none"
+      ],
+      [
+        25,
+        "PANTONE",
+        "none"
+      ],
+      [
+        26,
+        "PANTONE",
+        "none"
+      ]
+    ],
+    "copy_check": [
+      {
+        "card": 0,
+        "swatch": "rgb(216, 95, 86)",
+        "copied": "#f3958e"
+      },
+      {
+        "card": 1,
+        "swatch": "rgb(230, 188, 172)",
+        "copied": "#ffebe4"
+      },
+      {
+        "card": 4,
+        "swatch": "rgb(187, 160, 79)",
+        "copied": "#bba04f"
+      }
+    ],
+    "goo_ids": 36
+  },
+  "recommend": {
+    "after_load": {
+      "timeouts": 6,
+      "intervals": 2,
+      "live": 2
+    },
+    "after_scroll_round_trip": {
+      "timeouts": 4770,
+      "intervals": 2,
+      "live": 2
+    },
+    "live_intervals_3s_later": 2,
+    "page_errors": 223,
+    "error_samples": [
+      "colorP is not defined"
+    ]
+  },
+  "brand": {
+    "after_load": {
+      "timeouts": 4,
+      "intervals": 2,
+      "live": 2
+    },
+    "after_scroll_round_trip": {
+      "timeouts": 858,
+      "intervals": 828,
+      "live": 828
+    },
+    "live_intervals_3s_later": 828,
+    "page_errors": 0,
+    "error_samples": []
+  }
+}

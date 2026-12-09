@@ -1,0 +1,458 @@
+{
+ "CHROMA": {
+  "measured_at": "2026-12-09 17:27",
+  "viewport": "1440x900",
+  "requests": 65,
+  "total_bytes": 55014335,
+  "rows": [
+   {
+    "url": "https://gisangyu.github.io/CHROMA/video/visual_main.mp4",
+    "type": "media",
+    "bytes": 33049086
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/ink.png",
+    "type": "image",
+    "bytes": 6910903
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v389/kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsI.woff2",
+    "type": "font",
+    "bytes": 4031918
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_gucci5.jpg",
+    "type": "image",
+    "bytes": 1372780
+   },
+   {
+    "url": "https://cdn.jsdelivr.net/gh/Project-Noonnu/noonfonts_2107@1.1/Pretendard-Regular.woff",
+    "type": "font",
+    "bytes": 1131413
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_louisvuitton2.jpg",
+    "type": "image",
+    "bytes": 858426
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part1.jfif",
+    "type": "image",
+    "bytes": 800924
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part11.avif",
+    "type": "image",
+    "bytes": 724881
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_thombrowne5.jpg",
+    "type": "image",
+    "bytes": 630191
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part10.avif",
+    "type": "image",
+    "bytes": 549641
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_bg2.jfif",
+    "type": "image",
+    "bytes": 517001
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_louisvuitton6.jpg",
+    "type": "image",
+    "bytes": 451064
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_balenciaga6.jpg",
+    "type": "image",
+    "bytes": 381767
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_gucci6.jpg",
+    "type": "image",
+    "bytes": 380357
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_bg3.png",
+    "type": "image",
+    "bytes": 369483
+   },
+   {
+    "url": "https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroB.woff",
+    "type": "font",
+    "bytes": 242481
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_part5.jpg",
+    "type": "image",
+    "bytes": 221683
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_part1.jpg",
+    "type": "image",
+    "bytes": 193196
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part16.jpg",
+    "type": "image",
+    "bytes": 187161
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_part6.jpg",
+    "type": "image",
+    "bytes": 166876
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_part7.jpg",
+    "type": "image",
+    "bytes": 164861
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part1.jpg",
+    "type": "image",
+    "bytes": 152480
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part11.jpg",
+    "type": "image",
+    "bytes": 148809
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/modal-bg.jpg",
+    "type": "image",
+    "bytes": 143399
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_thombrowne6.jpg",
+    "type": "image",
+    "bytes": 112907
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part6.avif",
+    "type": "image",
+    "bytes": 111679
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part5.jpg",
+    "type": "image",
+    "bytes": 97458
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part15.jpg",
+    "type": "image",
+    "bytes": 89705
+   },
+   {
+    "url": "https://cdn.creativefabrica.com/2023/05/30/Ink-splash-background-paint-splatter-Graphics-70936029-1.jpg",
+    "type": "image",
+    "bytes": 82866
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_bg.jfif",
+    "type": "image",
+    "bytes": 69728
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/js/jquery-ui.min.js",
+    "type": "script",
+    "bytes": 69239
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part2.jpg",
+    "type": "image",
+    "bytes": 64597
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_part8.jpg",
+    "type": "image",
+    "bytes": 53356
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part5.avif",
+    "type": "image",
+    "bytes": 50970
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/brand_balenciaga4.webp",
+    "type": "image",
+    "bytes": 37923
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part3.jpg",
+    "type": "image",
+    "bytes": 35749
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/video/visual_main.mp4",
+    "type": "media",
+    "bytes": 34941
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/js/jquery-3.7.0.min.js",
+    "type": "script",
+    "bytes": 30982
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part2.avif",
+    "type": "image",
+    "bytes": 30734
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part9.avif",
+    "type": "image",
+    "bytes": 29066
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_bg.png",
+    "type": "image",
+    "bytes": 24081
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_part2.jpg",
+    "type": "image",
+    "bytes": 23581
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part8.jpg",
+    "type": "image",
+    "bytes": 23464
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/logo.png",
+    "type": "image",
+    "bytes": 21479
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/logo_b.png",
+    "type": "image",
+    "bytes": 20300
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_part7.avif",
+    "type": "image",
+    "bytes": 18047
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part6.jfif",
+    "type": "image",
+    "bytes": 17179
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post4_logo.jpg",
+    "type": "image",
+    "bytes": 15149
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part5.jfif",
+    "type": "image",
+    "bytes": 14357
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part7.jfif",
+    "type": "image",
+    "bytes": 12579
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_part3.jfif",
+    "type": "image",
+    "bytes": 8793
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/css/style.css",
+    "type": "stylesheet",
+    "bytes": 6503
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/index.html",
+    "type": "document",
+    "bytes": 3726
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_part9.jfif",
+    "type": "image",
+    "bytes": 3462
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/js/script.js",
+    "type": "script",
+    "bytes": 3381
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post1_logo.png",
+    "type": "image",
+    "bytes": 3121
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post3_logo.png",
+    "type": "image",
+    "bytes": 2807
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_logo_2.png",
+    "type": "image",
+    "bytes": 2771
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/css/header.css",
+    "type": "stylesheet",
+    "bytes": 1627
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/css/effect.css",
+    "type": "stylesheet",
+    "bytes": 1416
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/img/post2_logo.svg",
+    "type": "image",
+    "bytes": 1136
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/css/footer.css",
+    "type": "stylesheet",
+    "bytes": 954
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA/js/main.js",
+    "type": "script",
+    "bytes": 896
+   },
+   {
+    "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200",
+    "type": "stylesheet",
+    "bytes": 845
+   },
+   {
+    "url": "https://www.creativefabrica.com/wp-content/uploads/2023/05/30/Ink-splash-background-paint-splatter-Graphics-70936029-1.jpg",
+    "type": "image",
+    "bytes": 0
+   }
+  ]
+ },
+ "CHROMA2026": {
+  "measured_at": "2026-12-09 17:28",
+  "viewport": "1440x900",
+  "requests": 23,
+  "total_bytes": 8379347,
+  "rows": [
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/video/visual_main.mp4",
+    "type": "media",
+    "bytes": 6557859
+   },
+   {
+    "url": "https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/woff2/Pretendard-Regular.woff2",
+    "type": "font",
+    "bytes": 767477
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/img/ink.webp",
+    "type": "image",
+    "bytes": 616859
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/img/modal-bg.jpg",
+    "type": "image",
+    "bytes": 143469
+   },
+   {
+    "url": "https://cdn.creativefabrica.com/2023/05/30/Ink-splash-background-paint-splatter-Graphics-70936029-1.jpg",
+    "type": "image",
+    "bytes": 82865
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/js/jquery-ui.min.js",
+    "type": "script",
+    "bytes": 69050
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/img/poster_visual_main.jpg",
+    "type": "image",
+    "bytes": 51740
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/js/jquery-3.7.0.min.js",
+    "type": "script",
+    "bytes": 30972
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/img/logo_b.png",
+    "type": "image",
+    "bytes": 20301
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/css/style.css",
+    "type": "stylesheet",
+    "bytes": 6532
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/css/mobile.css",
+    "type": "stylesheet",
+    "bytes": 6526
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/index.html",
+    "type": "document",
+    "bytes": 4199
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/js/lenis.min.js",
+    "type": "script",
+    "bytes": 3967
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/css/responsive.css",
+    "type": "stylesheet",
+    "bytes": 2971
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/js/script.js",
+    "type": "script",
+    "bytes": 2885
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/js/common.js",
+    "type": "script",
+    "bytes": 2835
+   },
+   {
+    "url": "https://fonts.gstatic.com/l/font?kit=kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsL7FbI5fW7hqsQuXKM8m8oSR_zNwHLS9TF2iA&skey=b8dc2088854b122f&v=v389",
+    "type": "font",
+    "bytes": 2706
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/css/header.css",
+    "type": "stylesheet",
+    "bytes": 1872
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/css/effect.css",
+    "type": "stylesheet",
+    "bytes": 1415
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/js/main.js",
+    "type": "script",
+    "bytes": 1086
+   },
+   {
+    "url": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chevron_right,expand_less",
+    "type": "stylesheet",
+    "bytes": 884
+   },
+   {
+    "url": "https://gisangyu.github.io/CHROMA2026/css/footer.css",
+    "type": "stylesheet",
+    "bytes": 877
+   },
+   {
+    "url": "https://www.creativefabrica.com/wp-content/uploads/2023/05/30/Ink-splash-background-paint-splatter-Graphics-70936029-1.jpg",
+    "type": "image",
+    "bytes": 0
+   }
+  ]
+ }
+}
