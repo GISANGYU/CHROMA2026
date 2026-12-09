@@ -32,6 +32,18 @@ $(function () {
       }, 500);
     });
   }
+  // 색 칩에 HEX를 적어 둔다(모바일에서만 보임). 색이 없는 빈 칸은 숨긴다
+  function hexOf(rgb) {
+    var m = String(rgb).match(/\d+(\.\d+)?/g);
+    if (!m || (m.length > 3 && +m[3] === 0)) return "";
+    return "#" + m.slice(0, 3).map(function (x) { return ("0" + (+x).toString(16)).slice(-2); }).join("").toUpperCase();
+  }
+  $(".colorbox li").each(function () {
+    var hex = hexOf(getComputedStyle(this).backgroundColor);
+    if (hex) $(this).attr("data-hex", hex).append($("<span class=\"hex\">").text(hex));
+    else $(this).addClass("empty");
+  });
+
   ["#con1", "#con2", "#con3", "#con4"].forEach(function (id) {
     Chroma.onEnter(id, showBrand(id));
   });

@@ -7,6 +7,7 @@
     <link href="css/footer.css" rel="stylesheet" />
     <link href="css/brand.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/mobile.css" rel="stylesheet" />
     <script src="js/jquery-3.7.0.min.js"></script>
     <script src="js/jquery-ui.min.js"></script>
     <script src="js/lenis.min.js"></script>
@@ -18,9 +19,9 @@
     <header id="header" class="header">
       <div class="inner">
         <h1>
-          <a href="index.html"><img src="img/logo_b.png" /></a>
-        </h1>
-        <ul>
+            <a href="index.html"><img src="img/logo_b.png" alt="CHROMA 홈" /></a>
+          </h1>
+        <nav class="gnb" aria-label="주요 메뉴"><ul>
           <li>
             <a href="thisyear.html">TREND<span></span></a>
           </li>
@@ -30,25 +31,15 @@
           <li>
             <a href="brand.html">BRAND<span></span></a>
           </li>
-        </ul>
-        <div class="menubar">
-          <div class="barinner">
-            <p></p>
-            <p></p>
-            <p></p>
-          </div>
-        </div>
+        </ul></nav>
+        <button type="button" class="menubar" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span class="barinner"><span></span><span></span><span></span></span></button>
       </div>
     </header>
 
     <!-- mbbox -->
-    <div class="mbbox">
-      <div class="menubar">
-        <div class="barinner">
-          <p></p>
-          <p></p>
-        </div>
-      </div>
+    <div class="mbbox" id="site-menu" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
+      <button type="button" class="menubar" aria-label="메뉴 닫기"><span class="barinner"><span></span><span></span></span></button>
+      <nav class="m-nav" aria-label="페이지 이동"><ul><li><a href="index.html">HOME<span>메인</span></a></li><li><a href="thisyear.html">TREND<span>연도별 트렌드 컬러</span></a></li><li><a href="recommend.html">RECOMMEND<span>색 조합 만들기</span></a></li><li><a href="brand.html" aria-current="page">BRAND<span>브랜드 컬러</span></a></li></ul></nav>
       <div class="box1 box">
         <div class="title">
           <p>CHROMA<span></span></p>

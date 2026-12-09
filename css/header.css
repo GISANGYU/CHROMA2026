@@ -78,7 +78,7 @@
   position: relative;
   cursor: pointer;
 }
-#header .menubar .barinner p {
+#header .menubar .barinner > span {
   width: 100%;
   height: 2px;
   background: #fff;
@@ -87,32 +87,32 @@
   margin: 0px;
 }
 
-#header .barinner.on p:nth-of-type(1) {
+#header .barinner.on > span:nth-of-type(1) {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(225deg);
 }
-#header .barinner.on p:nth-of-type(2) {
+#header .barinner.on > span:nth-of-type(2) {
   top: 50%;
   left: 50%;
   transform: translateX(-100%);
   opacity: 0;
 }
-#header .barinner.on p:nth-of-type(3) {
+#header .barinner.on > span:nth-of-type(3) {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%) rotate(-225deg);
 }
-#header .menubar p:nth-of-type(1) {
+#header .menubar .barinner > span:nth-of-type(1) {
   top: 0%;
   left: 0%;
 }
-#header .menubar p:nth-of-type(2) {
+#header .menubar .barinner > span:nth-of-type(2) {
   top: 50%;
   left: 0%;
   transform: translate(0%, -50%);
 }
-#header .menubar p:nth-of-type(3) {
+#header .menubar .barinner > span:nth-of-type(3) {
   bottom: 0%;
   left: 0%;
 }
@@ -156,7 +156,7 @@
   position: relative;
   left: 50%;
 }
-.mbbox .menubar p {
+.mbbox .menubar .barinner > span {
   width: 100%;
   height: 2px;
   margin-bottom: 5px;
@@ -169,13 +169,13 @@
   transition-delay: 0s;
   opacity: 0;
 }
-.mbbox.on .menubar p:nth-of-type(1) {
+.mbbox.on .menubar .barinner > span:nth-of-type(1) {
   transform: translate(-50%, -50%) rotate(45deg);
   transition: 1s;
   transition-delay: 1s;
   opacity: 1;
 }
-.mbbox.on .menubar p:nth-of-type(2) {
+.mbbox.on .menubar .barinner > span:nth-of-type(2) {
   transform: translate(-50%, -50%) rotate(-45deg);
   transition: 1s;
   transition-delay: 1s;
@@ -362,3 +362,10 @@
 .mbbox .box4 p.on {
   transform: translateX(0%);
 }
+
+/* 2026: 햄버거·닫기를 button으로 (키보드 · 스크린리더에서 버튼으로 인식) */
+button.menubar { background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.menubar .barinner { display: block; }
+.menubar .barinner > span { display: block; }
+button.menubar:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.m-nav { display: none; }

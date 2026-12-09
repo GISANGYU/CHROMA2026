@@ -11,7 +11,7 @@ var Chroma = (function ($) {
     $("header a").css({ color: light ? "white" : "black", transition: "0.5s" });
     $("#header h1 img").css({ filter: light ? "invert(1)" : "invert(0)", transition: "0.5s" });
     $("#header ul li a span").css({ background: fg, transition: "0.5s" });
-    $("#header .menubar .barinner p").css({ background: fg, transition: "0.5s" });
+    $("#header .menubar .barinner > span").css({ background: fg, transition: "0.5s" });
   }
 
   // 전체 메뉴: 열려 있을 때만 문구 슬라이드를 돌린다
@@ -39,21 +39,43 @@ var Chroma = (function ($) {
       timer = null;
     }
 
-    $("#header .menubar").on("click", function () {
+    // 2026: 열림 상태를 aria-expanded · inert로 알리고, Esc로 닫고, 포커스를 메뉴 안팎으로 옮긴다
+    var $open = $("#header .menubar");
+    var $close = $(".mbbox .menubar");
+    var mb = $mb[0];
+    function openMenu() {
       $mb.addClass("on");
       $(".mbbox .title").addClass("on");
-      start();
-    });
-    $(".mbbox .menubar").on("click", function () {
+      if (mb) mb.removeAttribute("inert");
+      $open.attr("aria-expanded", "true");
+      $("html").addClass("menu-open");
+      if (!isMobile()) start();
+      setTimeout(function () {
+        $close.trigger("focus");
+      }, 50);
+    }
+    function closeMenu() {
+      var wasInside = mb && mb.contains(document.activeElement);
       $mb.removeClass("on");
       $(".mbbox .title").removeClass("on");
+      if (mb) mb.setAttribute("inert", "");
+      $open.attr("aria-expanded", "false");
+      $("html").removeClass("menu-open");
       stop();
+      if (wasInside) $open.trigger("focus");
       setTimeout(function () {
         $boxes.css({ width: "100%" });
         zoomed = false;
       }, 1000);
+    }
+    $open.on("click", openMenu);
+    $close.on("click", closeMenu);
+    $(document).on("keydown", function (e) {
+      if (e.key === "Escape" && $mb.hasClass("on")) closeMenu();
     });
+    // 상자 확대는 4칸이 가로로 놓이는 넓은 화면에서만
     $boxes.on("click", function () {
+      if (isMobile()) return;
       if (!zoomed) {
         $(this).siblings(".box").css({ width: "0%" });
         $(this).css({ width: "400%" });
@@ -63,6 +85,29 @@ var Chroma = (function ($) {
       zoomed = !zoomed;
       start();
     });
+    // PC에서 창을 줄여 모바일 폭으로 넘어오면 PC 전용 상태(확대된 상자, 사진 슬라이드)를 정리한다
+    onMobileChange(function (mobile) {
+      if (mobile) {
+        $boxes.css({ width: "100%" });
+        zoomed = false;
+        stop();
+      } else if ($mb.hasClass("on")) {
+        start();
+      }
+    });
+  }
+
+  // 760px 이하를 모바일로 본다 (css/mobile.css와 같은 기준)
+  var mobileMQ = window.matchMedia("(max-width: 760px)");
+  function isMobile() {
+    return mobileMQ.matches;
+  }
+  function onMobileChange(fn) {
+    var h = function () {
+      fn(mobileMQ.matches);
+    };
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", h);
+    else mobileMQ.addListener(h);
   }
 
   // 부드러운 스크롤 (CHROMA 2026)
@@ -149,5 +194,7 @@ var Chroma = (function ($) {
     watchHeader: watchHeader,
     revealLetters: revealLetters,
     once: once,
+    isMobile: isMobile,
+    onMobileChange: onMobileChange,
   };
 })(jQuery);

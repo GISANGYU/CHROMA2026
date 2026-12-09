@@ -35,7 +35,18 @@ $(document).ready(function () {
   function paintToggle($btn, on) {
     $btn.toggleClass("on", on);
     $btn.find(".circle, .move_on").toggleClass("on", on);
+    $btn.attr("aria-checked", on ? "true" : "false");
   }
+  // 2026: 토글은 스위치. 동그라미만이 아니라 버튼 전체를 누를 수 있게 하고(모바일 터치 영역), 키보드로도 켜고 끈다
+  $(".buttonC").attr({ role: "switch", tabindex: 0 }).each(function () {
+    $(this).attr("aria-label", $(this).children("p").text().trim() + " 카드 보기");
+  });
+  $(".buttonC").on("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      $(this).trigger("click");
+    }
+  });
   function setFilter(f, on) {
     f.on = on;
     paintToggle($(f.btn), on);
@@ -60,7 +71,7 @@ $(document).ready(function () {
     paintToggle($(f.btn), true);
   });
 
-  $(".buttonAll .circle").on("click", function () {
+  $(".buttonAll").on("click", function () {
     var next = !allOn();
     paintToggle($(".buttonAll"), next);
     FILTERS.forEach(function (f) {
@@ -69,7 +80,7 @@ $(document).ready(function () {
     refreshAllAndEmpty();
   });
   FILTERS.forEach(function (f) {
-    $(f.btn + " .circle").on("click", function () {
+    $(f.btn).on("click", function () {
       setFilter(f, !f.on);
       refreshAllAndEmpty();
     });
@@ -112,6 +123,8 @@ $(document).ready(function () {
     $card.find(".button--bubble__container .effect-button").css({ backgroundColor: swatch });
     $card.find(".button--bubble__effect-container .circle").css({ backgroundColor: swatch });
     $card.children(".color_box").data("hex", swatch);
+    // 모바일은 복사 대신 HEX를 카드에 바로 적는다(PC에서는 숨김)
+    $card.append($("<p class=\"hex\">").text(swatch.toUpperCase()));
   });
 
   $(".color_box").addClass("on");
@@ -147,6 +160,8 @@ $(document).ready(function () {
   }
 
   $(".white_con > .color_box").on("click", function () {
+    // 모바일: 복사 기능을 쓰지 않는다. HEX가 카드에 적혀 있다
+    if (Chroma.isMobile()) return;
     var $this = $(this);
     if ($this.hasClass("on")) {
       $this.removeClass("on");
@@ -160,6 +175,7 @@ $(document).ready(function () {
 
   // 2023: "색상을 클릭해 색상코드를 복사하세요" 안내만 있고 클릭 코드가 없었다
   $("#con3 .color_wrap li").on("click", function () {
+    if (Chroma.isMobile()) return;
     copyToClipboard($(this).children("p").eq(1).text().trim());
     showCopySuccessMessage();
   });

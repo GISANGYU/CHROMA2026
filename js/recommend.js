@@ -87,6 +87,14 @@ $(function () {
     }
   });
 
+  // 무드 버튼: span이라 키보드로 닿지 않았다 → 버튼 역할과 키 입력을 붙인다
+  $("#con1 .example span").attr({ role: "button", tabindex: 0 }).on("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      $(this).trigger("click");
+    }
+  });
+
   // input 클릭
   $("#con1 .search_color input").click(function () {
     $(this).val("");
@@ -122,9 +130,15 @@ $(function () {
     }
 
     // user 입력으로 색상변경
-    let inputValue1 = $("#con1 .sc_box1").children("input").val();
-    let inputValue2 = $("#con1 .sc_box2").children("input").val();
-    let inputValue3 = $("#con1 .sc_box3").children("input").val();
+    // 2026: 예시 버튼은 #을 뺀 값(EF4630)을 넣어서, 그대로 CHECK를 누르면 CSS가 색으로 읽지 못했다 → #을 붙여 맞춘다
+    function toHex(v) {
+      v = $.trim(v || "");
+      if (/^[0-9a-f]{3}([0-9a-f]{3})?$/i.test(v)) v = "#" + v;
+      return v;
+    }
+    let inputValue1 = toHex($("#con1 .sc_box1").children("input").val());
+    let inputValue2 = toHex($("#con1 .sc_box2").children("input").val());
+    let inputValue3 = toHex($("#con1 .sc_box3").children("input").val());
 
     $("#con1 .sample_box div").eq(0).css({
       backgroundColor: inputValue1,

@@ -1583,3 +1583,7 @@ a {
   padding: 20px 40px;
   color: #fff;
 }
+
+/* 2026: 안내 문구를 value 대신 placeholder로 */
+#con1 .left ul li input { color: #000; }
+#con1 .left ul li input::placeholder { color: #ccc; }

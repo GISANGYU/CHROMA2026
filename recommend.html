@@ -12,17 +12,14 @@
     <link href="css/header.css" rel="stylesheet" />
     <link href="css/footer.css" rel="stylesheet" />
     <link href="css/responsive.css" rel="stylesheet" />
+    <link href="css/mobile.css" rel="stylesheet" />
     <title>CHROMA_RECOMMEND</title>
   </head>
   <body data-page="recommend">
     <!-- mbbox -->
-    <div class="mbbox">
-      <div class="menubar">
-        <div class="barinner">
-          <p></p>
-          <p></p>
-        </div>
-      </div>
+    <div class="mbbox" id="site-menu" role="dialog" aria-modal="true" aria-label="전체 메뉴" inert>
+      <button type="button" class="menubar" aria-label="메뉴 닫기"><span class="barinner"><span></span><span></span></span></button>
+      <nav class="m-nav" aria-label="페이지 이동"><ul><li><a href="index.html">HOME<span>메인</span></a></li><li><a href="thisyear.html">TREND<span>연도별 트렌드 컬러</span></a></li><li><a href="recommend.html" aria-current="page">RECOMMEND<span>색 조합 만들기</span></a></li><li><a href="brand.html">BRAND<span>브랜드 컬러</span></a></li></ul></nav>
       <div class="box1 box">
         <div class="title">
           <p>CHROMA<span></span></p>
@@ -57,9 +54,9 @@
     <header id="header" class="header">
       <div class="inner">
         <h1>
-          <a href="index.html"><img src="img/logo_b.png" /></a>
-        </h1>
-        <ul>
+            <a href="index.html"><img src="img/logo_b.png" alt="CHROMA 홈" /></a>
+          </h1>
+        <nav class="gnb" aria-label="주요 메뉴"><ul>
           <li>
             <a href="thisyear.html">TREND<span></span></a>
           </li>
@@ -70,14 +67,8 @@
           <li>
             <a href="brand.html">BRAND<span></span></a>
           </li>
-        </ul>
-        <div class="menubar">
-          <div class="barinner">
-            <p></p>
-            <p></p>
-            <p></p>
-          </div>
-        </div>
+        </ul></nav>
+        <button type="button" class="menubar" aria-label="메뉴 열기" aria-expanded="false" aria-controls="site-menu"><span class="barinner"><span></span><span></span><span></span></span></button>
       </div>
     </header>
 
@@ -264,16 +255,16 @@
               <div class="input_wrap">
                 <ul class="search_color">
                   <li class="sc_box1">
-                    <input type="text" value="#색상 코드를 입력하세요" />
+                    <input type="text" placeholder="#색상 코드를 입력하세요" aria-label="첫 번째 색 HEX 코드" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7" />
                   </li>
                   <li class="sc_box2">
-                    <input type="text" value="#색상 코드를 입력하세요" />
+                    <input type="text" placeholder="#색상 코드를 입력하세요" aria-label="두 번째 색 HEX 코드" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7" />
                   </li>
                   <li class="sc_box3">
-                    <input type="text" value="#색상 코드를 입력하세요" />
+                    <input type="text" placeholder="#색상 코드를 입력하세요" aria-label="세 번째 색 HEX 코드" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="7" />
                   </li>
                 </ul>
-                <button class="check_color">CHECK</button>
+                <button type="button" class="check_color">CHECK</button>
               </div>
             </div>
           </div>
@@ -445,6 +436,7 @@
                 <p>색상 추천 사이트</p>
                 <h4>Lol Colors<span></span></h4>
               </div>
+              <a class="m-go" href="https://www.webdesignrankings.com/resources/lolcolors/">Lol Colors 열기</a>
             </div>
           </li>
           <li class="down">
@@ -462,6 +454,7 @@
                 <p>색상 추천 사이트</p>
                 <h4>Color Hunt<span></span></h4>
               </div>
+              <a class="m-go" href="https://colorhunt.co/">Color Hunt 열기</a>
             </div>
           </li>
           <li class="up">
@@ -478,6 +471,7 @@
                 <p>색상 추천 사이트</p>
                 <h4>Color Drop<span></span></h4>
               </div>
+              <a class="m-go" href="https://colordrop.io/">Color Drop 열기</a>
             </div>
           </li>
           <li class="down">
@@ -508,6 +502,7 @@
                 <p>색상 추천 사이트</p>
                 <h4>Adobe Color<span></span></h4>
               </div>
+              <a class="m-go" href="https://color.adobe.com/ko/create/color-wheel">Adobe Color 열기</a>
             </div>
           </li>
         </ul>

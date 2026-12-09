@@ -31,10 +31,12 @@ $(document).ready(function () {
       $(".color_board").removeClass("on onR");
     }, 700);
   }
-  $("#con2 .up").on("click", function () {
+  $("#con2 .up").on("click", function (e) {
+    e.preventDefault();
     flipBoard(1, "on");
   });
-  $("#con2 .down").on("click", function () {
+  $("#con2 .down").on("click", function (e) {
+    e.preventDefault();
     flipBoard(-1, "onR");
   });
 
@@ -65,11 +67,14 @@ $(document).ready(function () {
   var $paletteTitle = $("#con1 .right > h2");
   var $paletteDesc = $("#con1 .right > p");
 
+  // 2026: 연도 탭은 누르는 버튼이라 role과 눌림 상태를 붙인다. 모바일은 #con1의 data-year로 해당 연도 팔레트만 보여 준다
+  $yearTabs.attr({ role: "button", "aria-pressed": "false" }).eq(0).attr("aria-pressed", "true");
   $yearTabs.each(function (j) {
     $(this).on("click", function (e) {
       e.preventDefault();
-      $yearTabs.removeClass("on");
-      $(this).addClass("on");
+      $yearTabs.removeClass("on").attr("aria-pressed", "false");
+      $(this).addClass("on").attr("aria-pressed", "true");
+      $("#con1").attr("data-year", j);
       $yearTabs.css({ transform: "translateY(-" + 54 * j + "px)", transition: "0.5s" });
       $(".flex_palette").css({ transform: "translateX(-" + 1020 * j + "px)", transition: "0.5s" });
 
