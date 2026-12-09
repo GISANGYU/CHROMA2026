@@ -81,8 +81,8 @@ $(document).ready(function () {
 
   // ── con4 브랜드 포스트 자동 넘김 ──
   var BG_CLASSES = ["background-change", "background-change2", "background-change3", "background-change4"];
-  var checkY = -1;
-  var transYpx = 650;
+  var postIndex = -1;
+  var POST_STEP = 650; // 포스트 한 장 600px + 여백 50px
 
   function showPost(n) {
     // 2023: 지우는 목록에 background-change1(없는 클래스)이 들어 있어 첫 배경 클래스가 계속 남았다
@@ -90,20 +90,20 @@ $(document).ready(function () {
     $(".text1").css({ left: "-100%", transition: "0.5s" });
     $(".text1").eq(n).css({ left: "0px", transition: "0.5s" });
   }
-  function scroll2() {
-    checkY++;
-    $(".post > div").css({ transform: "translateY(-" + transYpx * checkY + "px)", transition: "1s" });
-    if (checkY === 4) {
+  function nextPost() {
+    postIndex++;
+    $(".post > div").css({ transform: "translateY(-" + POST_STEP * postIndex + "px)", transition: "1s" });
+    if (postIndex === 4) {
       showPost(0);
       setTimeout(function () {
         $(".post > div").css({ transform: "translateY(0px)", transition: "0s" });
       }, 1000);
-      checkY = -1;
+      postIndex = -1;
     } else {
-      showPost(checkY);
+      showPost(postIndex);
     }
   }
-  setInterval(scroll2, 3000);
+  setInterval(nextPost, 3000);
 
   // ── con3 드래그 · 블러 (index에는 #con3이 없어 아무 요소도 잡히지 않는 코드였다 → 삭제) ──
 
@@ -128,7 +128,7 @@ $(document).ready(function () {
 
   // ── MORE 버튼 채움 색 ──
   // 2023: 36색 배열인데 30에서 0으로 돌려 31~35번 색이 나오지 않았다 → 배열 길이로 순환
-  var randomColor = [
+  var MORE_COLORS = [
     "#f3958e", "#ffebe4", "#ba7765", "#7b6060", "#bba04f", "#d7ced1",
     "#334075", "#246d74", "#e4e0d5", "#f0f1eb", "#d3d4cc", "#353334",
     "#f57a6e", "#f88d97", "#d2393e", "#753d3c", "#c9e881", "#96b3de",
@@ -136,12 +136,12 @@ $(document).ready(function () {
     "#dad9db", "#e3dac2", "#64676a", "#da997d", "#dacab1", "#f5e0b1",
     "#e7e3d8", "#a7b2b6", "#5b3532", "#44474c", "#a58f7a", "#99b6b2",
   ];
-  var changeI = 0;
+  var moreColorIndex = 0;
   $("#con1 .col_pop")
     .on("mouseenter", function () {
-      changeI = (changeI + 1) % randomColor.length;
+      moreColorIndex = (moreColorIndex + 1) % MORE_COLORS.length;
       $(this).css({ border: "1px solid white", transition: "0.5s" });
-      $(this).find(".fill").css({ background: randomColor[changeI] });
+      $(this).find(".fill").css({ background: MORE_COLORS[moreColorIndex] });
     })
     .on("mouseleave", function () {
       $(this).css({ border: "1px solid black", transition: "0.5s" });
