@@ -150,3 +150,9 @@
 /* 버전 표기 */
 #footer .left p.ver { margin-top: 14px; font-size: 11px; color: #8a8a8a; }
 #footer .left p.ver a { color: #bdbdbd; text-decoration: underline; }
+
+/* 노트북 폭: 첫 화면 제목이 1920 기준 300px라 오른쪽이 잘린다 */
+@media (max-width: 1600px) and (min-width: 1101px) {
+  body[data-page="index"] #visual .visual_text h2 { font-size: 15.6vw; letter-spacing: -1.6vw; }
+  body[data-page="index"] #visual .logo_effect { width: 21vw; height: 21vw; }
+}
