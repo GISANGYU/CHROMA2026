@@ -156,3 +156,7 @@
   body[data-page="index"] #visual .visual_text h2 { font-size: 15.6vw; letter-spacing: -1.6vw; }
   body[data-page="index"] #visual .logo_effect { width: 21vw; height: 21vw; }
 }
+
+/* 첫 화면 우선 로딩: 화면 밖 섹션과 닫혀 있는 전체 메뉴는 가까워질 때 그린다(배경 사진도 그때 받는다) */
+.move:not(#visual) { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
+.mbbox .image { content-visibility: auto; contain-intrinsic-size: auto 100vh; }
