@@ -8,6 +8,7 @@
 
     <!-- TweenMax -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+    <script src="js/common.js"></script>
     <script src="js/year.js"></script>
     <script src="js/test.js"></script>
     <link href="css/year.css" rel="stylesheet" />
@@ -21,6 +22,29 @@
     />
   </head>
   <body>
+    <!-- 물방울 버튼 필터: 카드 36장에 복사돼 있던 id="goo"를 하나로 -->
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      version="1.1"
+                      class="goo"
+                    >
+                      <defs>
+                        <filter id="goo">
+                          <feGaussianBlur
+                            in="SourceGraphic"
+                            stdDeviation="10"
+                            result="blur"
+                          />
+                          <feColorMatrix
+                            in="blur"
+                            mode="matrix"
+                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                            result="goo"
+                          />
+                          <feComposite in="SourceGraphic" in2="goo" />
+                        </filter>
+                      </defs>
+                    </svg>
     <!-- mbbox -->
     <div class="mbbox">
       <div class="menubar">
@@ -99,7 +123,6 @@
               <span>O</span>
               <span>R</span>
               <span>:</span>
-              <span></span>
             </h2>
             <p>
               Chroma™ TrandColor는 색상 디자인 페이지에서 수집한
@@ -179,29 +202,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -227,29 +227,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -277,29 +254,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -325,29 +279,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -375,29 +306,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -423,29 +331,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -473,29 +358,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -521,29 +383,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -571,29 +410,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -619,29 +435,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -669,29 +462,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -717,29 +487,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -767,29 +514,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -815,29 +539,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -865,29 +566,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -913,29 +591,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -963,29 +618,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1011,29 +643,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1061,29 +670,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1109,29 +695,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1159,29 +722,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1207,29 +747,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1257,29 +774,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1305,29 +799,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1355,29 +826,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1403,29 +851,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1453,29 +878,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1501,29 +903,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1551,29 +930,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1599,29 +955,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1649,29 +982,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1697,29 +1007,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1747,29 +1034,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1795,29 +1059,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
@@ -1845,29 +1086,6 @@
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
 
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
-
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>
                       <span class="button--bubble__effect-container">
@@ -1893,29 +1111,6 @@
                 <div class="white_con">
                   <div class="color_box">
                     <img src="img/icon/copy.png" />
-
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      version="1.1"
-                      class="goo"
-                    >
-                      <defs>
-                        <filter id="goo">
-                          <feGaussianBlur
-                            in="SourceGraphic"
-                            stdDeviation="10"
-                            result="blur"
-                          />
-                          <feColorMatrix
-                            in="blur"
-                            mode="matrix"
-                            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
-                            result="goo"
-                          />
-                          <feComposite in="SourceGraphic" in2="goo" />
-                        </filter>
-                      </defs>
-                    </svg>
 
                     <span class="button--bubble__container">
                       <a href="#campaign" class="button button--bubble"> </a>

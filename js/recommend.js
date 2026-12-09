@@ -1,97 +1,17 @@
 $(function () {
-  // mbbox
-  $("#header .menubar").click(function () {
-    $(".mbbox").addClass("on");
-    $(".mbbox .title").addClass("on");
-  });
-  $(".mbbox .menubar").click(function () {
-    $(".mbbox").removeClass("on");
-    $(".mbbox .title").removeClass("on");
-    setTimeout(function () {
-      $(".mbbox").children(".box").css({
-        width: "100%",
-      });
-    }, 1000);
-  });
-
-  // 클릭시 해당창 확대
-  mbScale();
-  function mbScale() {
-    let mbClass = 0;
-    $(".mbbox")
-      .children(".box")
-      .click(function () {
-        if (mbClass == 0) {
-          clearInterval(mbIntervalId);
-          $(this).siblings(".box").css({
-            width: "0%",
-          });
-          $(this).css({
-            width: "400%",
-          });
-          mbStart();
-          mbClass = 1;
-        } else {
-          clearInterval(mbIntervalId);
-          $(this).css({
-            width: "100%",
-          });
-          $(this).siblings(".box").css({
-            width: "100%",
-          });
-          mbStart();
-          mbClass = 0;
-        }
-      });
-  }
-
-  // image slide
-  let mbIndex = 0;
-  let totalMb = $(".mbbox .box2 p ").length;
-  let mbIntervalId;
-
-  mbStart();
-  function mbStart() {
-    mbIntervalId = setInterval(mbSlide, 3000);
-  }
-
-  function mbSlide() {
-    $(".mbbox .box2 p").eq(mbIndex).removeClass("on");
-    $(".mbbox .box4 p").eq(mbIndex).removeClass("on");
-    // console.log(mbIndex);
-    mbIndex = (mbIndex + 1) % totalMb;
-    $(".mbbox .box2 p").eq(mbIndex).addClass("on");
-    $(".mbbox .box4 p").eq(mbIndex).addClass("on");
-    // console.log(mbIndex);
-  }
+  Chroma.initMenu();
 
   //visual
   // 글자 올라오는 움직임 delay up
-  let i = -1;
-  function up() {
-    if (i < 100) {
-      //무한으로 반복되는거 방지하는 조건문
-      $("#visual .inner h2").find("span").eq(i).css({
-        transform: "translateY(0%)",
-        transition: "0.5s",
-        opacity: "100%",
-      });
-      i++;
-    }
-  }
-
-  up();
+  // 2023: i = -1에서 시작해 첫 호출이 .eq(-1), 즉 마지막 글자를 먼저 올렸고 interval도 멈추지 않았다
   setTimeout(function () {
-    title = setInterval(up, 100);
+    Chroma.revealLetters("#visual .inner h2", 100, "0.5s");
   }, 1500);
 
   //드래그 이벤트
-  $(document).ready(function () {
-    $("#visual .moveBox").draggable({
-      //  axis: "x", //x축으로만 드래그 가능하도록 설정
-      containment: "#visual .inner",
-      snap: "#visual .inner",
-    });
+  $("#visual .moveBox").draggable({
+    containment: "#visual .inner",
+    snap: "#visual .inner",
   });
   $("#visual .inner")
     .stop()
@@ -109,7 +29,7 @@ $(function () {
   // 블러 해제
   $("#visual .bgBlur").click(function () {
     $(this).addClass("on");
-    black();
+    Chroma.headerColor(false);
     $("#visual .txt").addClass("on");
     $("#visual .inner").stop().animate(
       {
@@ -133,28 +53,6 @@ $(function () {
       $("#visual .moveBox div").children(".image").removeClass("on");
       $(this).addClass("on");
     });
-
-  // con1
-  // let innerH2 = $("#con1 .inner h3");
-  // console.log($("#con1 .inner h3"));
-  // // let j = -1;
-
-  // function up() {
-  //   if (i < 100) {
-  //     //무한으로 반복되는거 방지하는 조건문
-  //     $(innerH2).find("span").eq(i).css({
-  //       transform: "translateY(0%)",
-  //       transition: "0.5s",
-  //       opacity: "100%",
-  //     });
-  //     j++;
-  //   }
-  // }
-
-  // up();
-  // setTimeout(function () {
-  //   title = setInterval(up, 100);
-  // }, 300);
 
   //con1 글자 움직임
   function con1() {
@@ -328,118 +226,59 @@ $(function () {
       $(this).parent("div").parent("li").toggleClass("on");
     });
 
-  var elm = ".move";
-  $(elm).each(function (index) {
-    $(this).on("mousewheel DOMMouseScroll", function (e) {
-      e.preventDefault();
-      var delta = 0;
-      if (!event) event = window.event;
-      if (event.wheelDelta) {
-        delta = event.wheelDelta / 120;
-        if (window.opera) delta = -delta;
-      } else if (event.detail) delta = -event.detail / 3;
-      var moveTop = $(window).scrollTop();
-      var elmSelecter = $(elm).eq(index);
-      // 마우스휠을 위에서 아래로
-      if (delta < 0) {
-        if ($(elmSelecter).next() != undefined) {
-          try {
-            moveTop = $(elmSelecter).next().offset().top;
-          } catch (e) {}
-        }
-        // 마우스휠을 아래에서 위로
-      } else {
-        if ($(elmSelecter).prev() != undefined) {
-          try {
-            moveTop = $(elmSelecter).prev().offset().top;
-          } catch (e) {}
-        }
-      }
+  Chroma.initSectionWheel();
 
-      // 화면 이동 0.8초(800)
-      $("html,body")
-        .stop()
-        .animate(
-          {
-            scrollTop: moveTop + "px",
-          },
-          {
-            duration: 800,
-            complete: function () {},
-          }
-        );
+  // 스크롤 도달 연출
+  // 2023: 스크롤 이벤트마다 setTimeout을 새로 걸었고, 정의되지 않은 colorP()를 불러 스크롤할 때마다 ReferenceError가 났다
+  //       → 섹션마다 한 번만 실행, colorP 호출 삭제
+  var showTitle = Chroma.once(function () {
+    setTimeout(con1, 500);
+  });
+  var showMaker = Chroma.once(function () {
+    setTimeout(function () {
+      $("#con1 .right .sample_box").addClass("go");
+    }, 100);
+    setTimeout(function () {
+      $(".button_wrap").addClass("on");
+    }, 1000);
+  });
+  var showSites = Chroma.once(function () {
+    $("#con2 .right li").each(function (i) {
+      var $li = $(this);
+      setTimeout(function () {
+        $li.addClass("on");
+      }, i * 200);
     });
   });
-  function white() {
-    $("header a").css({ color: "white", transition: "0.5s" });
-    $("#header h1 img").css({ filter: "invert(1)", transition: "0.5s" });
-    $("#header ul li a span").css({ background: "#fff", transition: "0.5s" });
-    $("#header .menubar .barinner p").css({
-      background: "#fff",
-      transition: "0.5s",
-    });
-  }
-  function black() {
-    $("header a").css({ color: "black", transition: "0.5s" });
-    $("#header h1 img").css({ filter: "invert(0)", transition: "0.5s" });
-    $("#header ul li a span").css({ background: "#000", transition: "0.5s" });
-    $("#header .menubar .barinner p").css({
-      background: "#000",
-      transition: "0.5s",
-    });
-  }
+  var showLast = Chroma.once(function () {
+    setTimeout(function () {
+      $("#con3 ul li").removeClass("up down");
+    }, 500);
+    setTimeout(function () {
+      $("#con3 .txt").each(function (i) {
+        var $t = $(this);
+        setTimeout(function () {
+          $t.addClass("on");
+        }, i * 100);
+      });
+    }, 1200);
+  });
 
-  baseLine = 200;
-  var pos1 = $("#visual").offset().top + baseLine;
-  var pos2 = $("#con1").offset().top + baseLine;
-  var pos3 = $("#con2").offset().top + baseLine;
-  var pos4 = $("#con3").offset().top + baseLine;
-  console.log(pos1);
-  console.log(pos2);
-  console.log(pos3);
-  console.log(pos4);
+  var pos = Chroma.sectionMarks(["#visual", "#con1", "#con2", "#con3"], 200);
   $(window).on("scroll", function () {
     var scroll = $(this).scrollTop();
-    if (scroll < pos1) {
-      white();
-      setTimeout(function () {
-        con1();
-      }, 500);
-    }
-    if (scroll >= pos1 && scroll < pos2) {
-      black();
-
-      setTimeout(function () {
-        $("#con1 .right .sample_box").addClass("go");
-      }, 100);
-
-      setTimeout(function () {
-        colorP();
-      }, 500);
-      setTimeout(() => {
-        $(".button_wrap").addClass("on");
-      }, 1000);
-    } else if (scroll >= pos2 && scroll < pos3) {
-      white();
-
-      for (let i = 0; i < 7; i++) {
-        setTimeout(function () {
-          $("#con2 .right li").eq(i).addClass("on");
-        }, i * 200);
-      }
-    } else if (scroll >= pos3 && scroll < pos4) {
-      black();
-      setTimeout(function () {
-        $("#con3 ul li").removeClass("up");
-        $("#con3 ul li").removeClass("down");
-      }, 500);
-      setTimeout(function () {
-        for (let i = 0; i < 5; i++) {
-          setTimeout(function () {
-            $("#con3 .txt").eq(i).addClass("on");
-          }, i * 100);
-        }
-      }, 1200);
+    if (scroll < pos[0]) {
+      Chroma.headerColor(true);
+      showTitle();
+    } else if (scroll < pos[1]) {
+      Chroma.headerColor(false);
+      showMaker();
+    } else if (scroll < pos[2]) {
+      Chroma.headerColor(true);
+      showSites();
+    } else if (scroll < pos[3]) {
+      Chroma.headerColor(false);
+      showLast();
     }
   });
 });
