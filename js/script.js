@@ -116,8 +116,11 @@ $(document).ready(function () {
   }, 3300);
   setTimeout(function () {
     $("#visual .wrap").css({ transform: "translateX(-72%)", transition: "1.5s" });
-    Chroma.revealLetters(".visual_text h2", 200, "0.4s");
   }, 4200);
+  // 2023 원본의 첫 tick(.eq(-1))은 빈 span을 집었으므로 실제 첫 글자는 한 간격 뒤에 올라왔다. 그 타이밍을 유지한다
+  setTimeout(function () {
+    Chroma.revealLetters(".visual_text h2", 200, "0.4s");
+  }, 4400);
 
   // ── 섹션 휠 이동 + 헤더 색 (index는 섹션 순서로 밝은/어두운 배경이 번갈아 나온다) ──
   Chroma.initSectionWheel(function (index) {

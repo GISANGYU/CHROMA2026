@@ -65,29 +65,19 @@ var Chroma = (function ($) {
     });
   }
 
-  // 섹션 단위 휠 이동: 이동하는 0.8초 동안은 다음 휠을 받지 않는다
+  // 섹션 단위 휠 이동
+  // 2023 동작 그대로: 휠이 들어온 섹션의 다음(이전) 섹션으로 0.8초 이동, 새 휠이 오면 이어서 다시 계산
+  // 바꾼 것: 전역 window.event 대신 jQuery 이벤트, 다음 섹션이 없을 때 try/catch 대신 length 확인
   function initSectionWheel(onMove) {
-    var $sections = $(".move");
-    var moving = false;
-
-    $sections.each(function (index) {
+    $(".move").each(function (index) {
       $(this).on("wheel", function (e) {
         e.preventDefault();
-        if (moving) return;
-
         var dy = e.originalEvent.deltaY;
         if (dy === 0) return;
         var $target = dy > 0 ? $(this).next() : $(this).prev();
-        if (!$target.length) return;
-
         if (onMove) onMove(index, dy > 0 ? 1 : -1);
-
-        moving = true;
-        $("html, body")
-          .stop()
-          .animate({ scrollTop: $target.offset().top }, 800, function () {
-            moving = false;
-          });
+        if (!$target.length) return;
+        $("html, body").stop().animate({ scrollTop: $target.offset().top }, 800);
       });
     });
   }

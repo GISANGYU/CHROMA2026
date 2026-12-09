@@ -4,7 +4,7 @@ $(document).ready(function () {
   // ── visual ──
   setTimeout(function () {
     Chroma.revealLetters("#visual .inner h2", 100, "0.5s");
-  }, 100);
+  }, 200);
   setTimeout(function () {
     $("#visual").addClass("on");
     $("#visual .text").css({ right: "-5%", transition: "0.5s" });
